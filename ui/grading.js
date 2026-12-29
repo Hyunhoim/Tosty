@@ -1,5 +1,8 @@
 const grading=(()=>{
- const local=!!window.TostyPhone||location.protocol==='http:'&&location.hostname==='127.0.0.1'
+ const web=location.protocol==='https:'&&!window.TostyPhone
+ if(web)window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+ const local=web||!!window.TostyPhone||location.protocol==='http:'&&location.hostname==='127.0.0.1'
+ if(web&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
  const offline=window.tostyIOS?'<p>iOS 미리보기에서는 AI 채점을 지원하지 않아요.</p>':'<p>AI 채점은 Tosty.cmd를 실행하고 <a href="http://127.0.0.1:4179/#settings" target="_blank" rel="noopener">로컬 앱</a>에서 녹음해 주세요.</p>'
  const notice='유료 채점 · 녹음과 문제를 Gemini로 전송'
  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -22,38 +25,47 @@ const grading=(()=>{
   }
   let res,data
   try{
-   res=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'X-Cheatos':'1'},body})
+   res=await fetch((web?'/web/':'/api/')+path,{method:body===undefined?'GET':'POST',body,headers:web?{'X-Tosty-Web':'1'}:{'X-Cheatos':'1'}})
    data=await res.json()
-  }catch{throw Error('로컬 서버 연결을 확인하고 다시 시도해 주세요.')}
+  }catch{throw Error('서버 연결을 확인하고 다시 시도해 주세요.')}
   if(!res.ok)throw Error(data.error)
   return data
  }
- function accountPanel(node){
+ function accountPanel(node,session){
   const box=document.createElement('section')
   box.className='accountPanel'
   node.closest('.preferences').prepend(box)
   const render=(message='')=>{
-   const active=TostyPhone.signedIn()
+   const active=web?session.signedIn:TostyPhone.signedIn()
    box.innerHTML='<h2>내 계정</h2>'+(active
     ? '<div class="line"><strong>카카오 로그인됨</strong><button type="button">로그아웃</button></div>'
     : '<button type="button" class="kakaoLogin"><span aria-hidden="true"></span>카카오로 시작하기</button><small>처음 로그인하면 자동으로 가입돼요. 채점 한도 관리에 계정 식별자를 사용해요.</small>')+
     '<p role="status"></p>'
    const status=box.querySelector('p'),button=box.querySelector('button')
    status.textContent=message
+   if(web&&!session.loginEnabled){button.disabled=true;status.textContent='카카오 연동 준비 중이에요.'}
    button.onclick=async()=>{
+    if(web&&!active){location.assign('/auth/kakao');return}
     button.disabled=true
     status.textContent=active?'로그아웃 중…':'카카오 인증 중…'
     try{
-     const result=await request(active?'logout':'login')
+     const result=web?await request('logout',''):await request(active?'logout':'login')
+     if(web)session.signedIn=false
      render(active?'로그아웃했어요.':result.created?'가입이 완료됐어요.':'다시 오신 걸 환영해요.')
      await checkServer(node)
     }catch(e){status.textContent=e.message;button.disabled=false}
    }
   }
-  render()
+  const login=new URLSearchParams(location.search).get('login')
+  if(web&&login)window.history.replaceState(null,'','/#settings')
+  render(({joined:'가입이 완료됐어요.',ok:'로그인했어요.',cancel:'로그인을 취소했어요.',failed:'로그인에 실패했어요. 다시 시도해 주세요.'})[login]||'')
  }
  async function settings(node){
   if(window.tostyIOS){node.innerHTML=offline;return}
+  if(web){
+   try{const session=await request('session');if(!node.isConnected)return;accountPanel(node,session)}
+   catch(e){node.textContent=e.message;return}
+  }
   if(window.TostyPhone?.signedIn)accountPanel(node)
   await checkServer(node)
  }

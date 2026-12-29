@@ -23,7 +23,7 @@ const drill=(()=>{
   if(voice){voice.onended=null;voice.pause();voice=null}
  }
  function reset(){
-  window.TostyPhone?.awake(false)
+  window.TostyPhone?.awake(false);window.tostyWake?.(false)
   epoch++;clearInterval(interval);stopVoice()
   if(r?.state==='recording')r.stop()
   r?.stream.getTracks().forEach(t=>t.stop())
@@ -96,7 +96,7 @@ const drill=(()=>{
    const chunks=[],recorder=r=new MediaRecorder(stream)
    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
    recorder.onstop=()=>{
-    window.TostyPhone?.awake(false)
+    window.TostyPhone?.awake(false);window.tostyWake?.(false)
     stream.getTracks().forEach(t=>t.stop())
     if(token!==epoch)return
     clearInterval(interval)
@@ -113,7 +113,7 @@ const drill=(()=>{
    recorder.start()
    const started=performance.now()
    if(url)URL.revokeObjectURL(url)
-   url=null;phase='recording';timer(duration,stop);window.TostyPhone?.awake(true)
+   url=null;phase='recording';timer(duration,stop);window.TostyPhone?.awake(true);window.tostyWake?.(true)
   }catch(e){
    stream?.getTracks().forEach(t=>t.stop())
    if(token===epoch){

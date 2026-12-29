@@ -39,6 +39,7 @@ function services(config){
  const check=require('firebase-admin/app-check').getAppCheck(app)
  const db=require('firebase-admin/firestore').getFirestore(app)
  return {
+  web:require('./web.cjs')(db,kakaoIdentity,member=>register(db,member)),
   async authenticate(headers){
    const token=/^Bearer (\S+)$/.exec(headers.authorization||'')?.[1],proof=headers['x-firebase-appcheck']
    if(!token||!proof)fail(401,'인증이 필요해요.')
@@ -71,18 +72,23 @@ async function reserve(db,uid,fingerprint,env=process.env,now=Date.now()){
   tx.set(recent,{entries:[...entries,{at:now,id:fingerprint}]})
  })
 }
-function server(config,key,{authenticate,reserve,register,kakaoAppId=process.env.KAKAO_APP_ID,send=fetch}){
+function server(config,key,{authenticate,reserve,register,web,kakaoAppId=process.env.KAKAO_APP_ID,send=fetch}){
  return http.createServer(async(req,res)=>{
   function reply(status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
   try{
+   let webUser
+   if(web&&!req.url.startsWith('/api/')){
+    webUser=await web(req,res,reply)
+    if(!webUser)return
+   }
    if(req.method==='GET'&&req.url==='/api/config')return reply(200,config)
    const status=req.method==='GET'&&req.url==='/api/status'
    const id=/^\/api\/grade\?id=([PM][1-5]-\d{3})$/.exec(req.url)?.[1]
    const isCoach=req.url==='/api/coach'
    const login=req.method==='POST'&&req.url==='/api/account'
    if(!status&&!login&&!(req.method==='POST'&&(isCoach||prompts.has(id))))return reply(404,{error:'지원하지 않는 요청'})
-   let uid=await authenticate(req.headers)
-   const token=req.headers['x-tosty-kakao']
+   let uid=webUser||await authenticate(req.headers)
+   const token=webUser?undefined:req.headers['x-tosty-kakao']
    if(login||token!==undefined){
     const member=await kakaoIdentity(token,kakaoAppId,send)
     if(login)return reply(200,{signedIn:true,created:await register(member)})

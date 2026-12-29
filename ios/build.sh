@@ -8,7 +8,7 @@ test -s "$app/Tosty"
 test -s "$app/index.html"
 test -s "$app/content/practice/questions.js"
 test -s "$app/ui/app.js"
-xcrun lipo -verify_arch arm64 "$app/Tosty"
+xcrun lipo "$app/Tosty" -verify_arch arm64
 mkdir -p Payload
 ditto "$app" Payload/Tosty.app
 ditto -c -k --keepParent Payload Tosty-unsigned.ipa

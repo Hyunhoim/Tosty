@@ -1,5 +1,17 @@
 ;(()=>{
  const native=window.TostyPhone
+ if(!native&&location.protocol==='https:'){
+  let lock=null,wanted=false
+  const wake=async on=>{
+   wanted=on
+   if(!on){await lock?.release().catch(()=>{});lock=null;return}
+   if(document.hidden||!navigator.wakeLock||lock&&!lock.released)return
+   try{lock=await navigator.wakeLock.request('screen');if(!wanted)await lock.release()}catch{}
+  }
+  window.tostyWake=wake
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wanted)wake(true)})
+  window.addEventListener('pagehide',()=>wake(false))
+ }
  if(native)document.addEventListener('click',async e=>{
   const a=e.target.closest('a[download]')
   if(!a||!a.href.startsWith('blob:'))return
