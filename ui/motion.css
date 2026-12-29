@@ -1,0 +1,15 @@
+button,summary,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@keyframes tostyShow{from{opacity:0;translate:0 6px}to{opacity:1;translate:0}}
+@keyframes tostyTick{from{scale:.94}to{scale:1}}
+@keyframes tostyTrace{from{stroke-dashoffset:550}to{stroke-dashoffset:0}}
+@keyframes tostyBeat{50%{box-shadow:0 0 0 5px #df37411f}}
+@media(prefers-reduced-motion:no-preference){
+ button:not(:disabled):active,a:active,summary:active{scale:.975}
+ button,a,summary{transition:background-color .14s,color .14s,scale .12s}
+ .stageList,.aiSample,.aiNote,.aiEstimate,.hint[open] .frames,.run[open] .line,.aiStudy details[open] .aiPhrase,#finish:not([hidden]),#exam:not([hidden]) article,dialog[open]{animation:tostyShow .21s ease-out}
+ .modes [aria-pressed=true],aside [aria-pressed=true] .tile,.sets [aria-pressed=true] b,.choose [aria-pressed=true],nav [aria-current] i,.live,.aiScore b{animation:tostyTick .2s ease-out}
+ .trend polyline{stroke-dasharray:550;animation:tostyTrace .68s ease-out}
+ .growth .partTag rect,.growth .prior,.aiBar div{animation:tostyShow .3s ease-out}
+ .live span{animation:tostyBeat 1.4s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

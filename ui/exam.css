@@ -1,0 +1,51 @@
+@font-face{font-family:Pretendard;src:url(pretendard.woff2)}
+body{background:#fff;color:#191f2a;font-family:Pretendard,sans-serif}
+button.primary{background:#e64a12;border-color:transparent}
+.wave i{background:#ff632a}
+.tag{color:#c84410}
+.muted{color:#616c79}input,progress{accent-color:#eb510f}
+th{background:#fff0e7}td,th{border-color:#d6dce1}
+h1{font-size:32px}main{padding:12px 0}.wave{height:10vh}
+#review div,table{overflow-wrap:anywhere;word-break:normal}#review details{overflow-x:auto}
+body{background:#f7f7f7;color:#202124;font:500 16px/1.55 Pretendard,sans-serif}
+header,main{width:min(860px,94%)}
+header{padding:15px 0;border-color:#e6e6e6}
+.examBrand{display:flex;align-items:center;gap:6px;font:900 28px Pretendard,sans-serif;letter-spacing:-1.5px}
+.examBrand img{width:39px;height:39px;margin:0;mix-blend-mode:multiply}
+header button,button{border:1px solid #e1ded8;background:white;border-radius:12px;font-weight:670}
+button.primary,.aiBox .aiRepeat button{background:#cc4705;color:white}
+main{padding:22px 0 60px}
+main>section{padding:clamp(18px,4vw,36px);background:white;border-radius:22px;border:1px solid #e6e6e6}
+#start .wave{height:52px;gap:clamp(1px,.4vw,4px);background:#f6f6f6;padding:8px 20px;box-sizing:content-box;border-radius:16px}
+.wave i{background:#f26108}
+#start .tag,#part,#clock{color:#b44005}
+#start .tag{font:700 14px Pretendard,sans-serif;letter-spacing:.04em;margin-bottom:8px}
+#start .actions button{flex:1}
+#start>label{display:flex;align-items:center;gap:7px;font-weight:680;min-height:44px}
+#auditBox{background:#f5f5f5;color:#333}
+#exam article{border-radius:16px;background:#f8f8f8;padding:18px}
+#review img,#exam img{border-radius:15px}
+#review details{border-color:#e6e6e6}
+#review .aiBox{background:#f5f5f5}
+#review a{color:#a43900}
+#review .aiBox details{overflow:visible}
+#exam .schedule,#schedule{overflow-wrap:anywhere}
+@media(max-width:600px){
+ body{background:white}
+ header,main{width:calc(100% - 32px)}
+ header{padding:10px 0}
+ main>section{padding:0;border:0}
+ h1{font-size:26px}
+ header button{font-size:14px;padding:9px 13px}
+ .examBrand{font-size:25px}
+ .examBrand img{width:35px;height:35px}
+ #start .actions button{padding:12px 5px}
+ #exam article{padding:12px}
+ .aiBox{padding:12px}
+}
+#review .aiEstimate{background:#222;color:white}
+#review .aiSample{background:white;border-left:3px solid #292929}
+#review .aiSample b,#review .aiGood b{color:#242424}
+#review .aiStudy li span{background:none}
+#review .aiStudy .aiPhrase{color:#252525}
+#review .answerGuide,.answerGuide,th{background:#f4f4f4}

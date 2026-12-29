@@ -1,0 +1,36 @@
+apply plugin: 'com.android.application'
+def webAssets = tasks.register('prepareWebAssets', Sync) {
+ from(rootProject.projectDir.parentFile) {
+  include 'index.html', 'ui/**', 'content/**'
+  exclude '**/*.md'
+ }
+ into layout.buildDirectory.dir('generated/tostyAssets')
+}
+tasks.named('preBuild').configure { dependsOn webAssets }
+android {
+ namespace 'kr.tosty.study'
+ compileSdk { version = release(37) { minorApiLevel = 0 } }
+ defaultConfig {
+  applicationId 'kr.tosty.study'
+  minSdk 28
+  targetSdk 36
+  versionCode 3
+  versionName '1.2.0'
+  def nativeKey = providers.gradleProperty('tostyKakaoKey').getOrElse('')
+  if (nativeKey && !(nativeKey ==~ /[a-fA-F0-9]{32}/)) throw new GradleException('Invalid tostyKakaoKey')
+  resValue 'string','tosty_server',providers.gradleProperty('tostyServer').getOrElse('')
+  resValue 'string','tosty_project',providers.gradleProperty('tostyProject').getOrElse('')
+  resValue 'string','kakao_native_key',nativeKey
+  manifestPlaceholders = [kakaoScheme:"kakao${nativeKey ?: 'disabledtosty'}"]
+ }
+ buildFeatures { resValues true }
+ sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/tostyAssets').get().asFile)
+ androidResources { noCompress += ['mp3','jpg'] }
+}
+
+dependencies {
+ implementation 'com.kakao.sdk:v2-user:2.26.0'
+ implementation platform('com.google.firebase:firebase-bom:35.3.0')
+ implementation 'com.google.firebase:firebase-auth'
+ implementation 'com.google.firebase:firebase-appcheck-playintegrity'
+}

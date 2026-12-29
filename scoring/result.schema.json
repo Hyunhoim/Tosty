@@ -1,0 +1,145 @@
+{
+  "type": "object",
+  "properties": {
+    "transcript": {"type":"string"},
+    "improved": {"type":"string"},
+    "stageUse": {"type":"array","maxItems":6,"items":{"type":"string","enum":["met","partial","missed","optional","uncertain"]}},
+    "adapted": {"type":"array","maxItems":2,"items":{"type":"object","properties":{"source":{"type":"string"},"line":{"type":"string"}},"required":["source","line"],"additionalProperties":false}},
+    "id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scored",
+        "zero",
+        "retry"
+      ]
+    },
+    "pronunciation": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "intonationStress": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "holistic": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 5
+    },
+    "reason": {
+      "type": "string"
+    },
+    "strength": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "met",
+              "partial",
+              "missed",
+              "uncertain"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "result",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "feedback": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "error",
+              "coach",
+              "review"
+            ]
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "pronunciation",
+              "stress",
+              "intonation",
+              "fluency",
+              "grammar",
+              "tense",
+              "vocabulary",
+              "cohesion",
+              "content",
+              "accuracy"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "area",
+          "quote",
+          "note",
+          "fix"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "transcript",
+    "improved",
+    "stageUse",
+    "adapted",
+    "id",
+    "status",
+    "pronunciation",
+    "intonationStress",
+    "holistic",
+    "reason",
+    "strength",
+    "checks",
+    "feedback"
+  ],
+  "additionalProperties": false
+}

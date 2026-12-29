@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../ui/motion.css"><script defer src="../../ui/motion.js"></script>
+<title>토스티 · 실전 모의고사 01</title>
+<link rel="stylesheet" href="../../ui/grading.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#152e2b;font:17px/1.6 "Malgun Gothic",Arial,sans-serif;word-break:keep-all}
+main,header{width:min(930px,91%);margin:auto}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0;border-bottom:1px solid #cad4cc}strong{font:bold 26px Arial;letter-spacing:-1px}small,summary{font-size:14px}main{padding:5vh 0}h1,h2,p{margin:0 0 18px}h1{font-size:clamp(38px,6vw,70px);line-height:1.18;letter-spacing:-.06em}h2{font-size:clamp(23px,4vw,32px);letter-spacing:-.04em}label,button,a{cursor:pointer}button,a{font:inherit;font-weight:bold;color:inherit}button{padding:12px 20px;background:transparent;border:1px solid #9fb2ab;border-radius:12px}button.primary{background:#006852;color:white;border-color:#006852}button:disabled{opacity:.45;cursor:default}input{width:19px;height:19px;accent-color:#006852;vertical-align:middle}.actions{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap}.tag{font:bold 14px Arial;color:#006852;letter-spacing:.14em;margin-bottom:16px}.wave{display:flex;align-items:center;gap:5px;height:15vh;margin:3vh 0}.wave i{flex:1;background:#008466;border-radius:5px}.muted{color:#506461;font-size:15px}#clock{font:bold clamp(32px,6vw,56px) Arial;font-variant-numeric:tabular-nums}#phase{font-size:20px;font-weight:700}progress{width:100%;accent-color:#007557;height:10px;margin:10px 0 24px}article{font:clamp(20px,3vw,29px)/1.55 Arial,sans-serif;word-break:normal}img{display:block;max-height:58vh;max-width:100%;margin:auto}table{border-collapse:collapse;width:100%;font:clamp(13px,2vw,18px)/1.3 Arial;background:white}td,th{border:1px solid #b7c4ba;padding:9px;text-align:left}th{background:#e0ede7}.schedule,#schedule{font:clamp(15px,2vw,19px)/1.4 Arial;word-break:normal}.schedule p,#schedule p{margin:6px 0}.schedule h2,#schedule h2{margin:0}audio{width:min(100%,370px);display:block;margin:8px 0}#message{color:#9b3918}details{border-top:1px solid #b7c4ba;padding:16px 0}summary{font-size:17px;font-weight:bold}#review{margin-top:26px}#review p{margin:10px 0;word-break:normal}#review img{max-height:35vh;margin:12px 0}body:has(#exam:not([hidden])) main{padding-top:2vh}button:focus-visible,a:focus-visible{outline:3px solid #e49127}
+@media(max-width:600px){td,th{padding:5px}header{padding:12px 0}main{padding:3vh 0}progress{margin:4px 0 14px}.wave{gap:3px}.schedule h2,#schedule h2{font-size:20px}#phase{font-size:16px}#exam h2{margin:0}article{font-size:20px}#exam .line{gap:5px}}
+.answerGuide{background:#fff6ed;border-radius:14px;margin:16px 0;padding:16px;line-height:1.55;overflow-wrap:anywhere}.answerGuide strong{color:#a53c10}.answerGuide p{margin:6px 0 12px;font-size:15px}
+</style>
+<link rel="icon" href="../../ui/tosty.svg"><link rel="stylesheet" href="../../ui/exam.css">
+<header><strong class="examBrand"><img src="../../ui/tosty.svg" alt="">Tosty</strong><small>TOEIC Speaking 연습　/　01</small></header>
+<main>
+<section id="start">
+<div class="tag">SPEAKING TEST　 /　 01</div>
+<h1>실전 모의고사 1회</h1>
+<p>11문항 · 약 13분 · 준비와 답변 시간이 자동으로 넘어갑니다.</p>
+<div class="wave" aria-hidden="true"></div>
+<p>이어폰을 착용하고 소리를 확인하세요. 신호음이 울리면 답변을 시작하세요.<br>8~10번은 질문이 화면에 나오지 않습니다. 시험 중에는 이 창을 열어 두세요.</p>
+<label><input type="checkbox" id="mic" checked> 내 답변 녹음하기</label>
+<div id="auditBox" hidden>
+<label><input type="checkbox" id="audit"> 검수용 원본·채점 결과 PC 저장 동의</label>
+<p class="muted">음성·Gemini 원응답·성적은 직접 지울 때까지 보관돼요.</p>
+<div id="connection" role="status"></div>
+</div>
+<p class="muted">AI 채점 시 녹음과 문제가 Gemini로 전송돼요.</p>
+<div class="actions"><button id="check">소리 확인</button><button class="primary" id="begin">시험 시작　→</button></div>
+<small>토스티 자체 제작 연습용 모의고사 · 공식 기출문제가 아닙니다.</small>
+</section>
+<section id="exam" hidden>
+<div class="tag" id="part"></div>
+<div class="line"><h2 id="number"></h2><div id="phase" role="status"></div><div id="clock"></div></div>
+<progress id="meter" aria-label="남은 시간"></progress>
+<article lang="en" id="body"></article>
+<div class="actions"><button id="stop">시험 종료</button></div>
+</section>
+<section id="finish" hidden><div class="tag">REVIEW　 /　 01</div><h2 id="result"></h2>
+<p id="reviewInfo">문항을 펼쳐 내 답변과 예시를 비교하세요. 새로고침하면 이 화면의 녹음이 사라집니다.</p>
+<div id="examGrade" class="aiBox"></div><div id="review"></div>
+<p class="muted">사진 출처 · CC0 1.0　<a href="https://commons.wikimedia.org/wiki/File:TorontoAirportTerminal1Travelers.jpg" target="_blank" rel="noopener">공항</a> · <a href="https://commons.wikimedia.org/wiki/File:Fruit_market_seller,_Kabul.jpg" target="_blank" rel="noopener">시장</a></p>
+</section>
+<p id="message" role="alert"></p><audio id="voice" preload="auto" src="assets/check.mp3" hidden></audio>
+</main>
+<script src="../../ui/estimate.js"></script><script src="../../ui/grading.js"></script><script src="../practice/questions.js"></script><script src="../../ui/sessions.js"></script><script src="test.js"></script><script src="answers.js"></script>
+<script>
+const $=id=>document.getElementById(id), audio=$('voice'), tracks=[], parts=[1,1,2,2,3,3,3,4,4,4,5];
+const directions=['Read a text aloud','Describe a picture','Respond to questions','Use the information provided','Express an opinion'];
+const schedule='<div id="schedule"><h2>'+test.event+'</h2><p>'+test.place+'</p><p>'+test.fee+'</p><table>'+test.rows.map((row,i)=>'<tr>'+row.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table><p>'+test.note+'</p></div>';
+for(let i=0;i<76;i++){
+ const bar=document.createElement('i');bar.style.height=(9+82*Math.sin(i*.124)**4*(.35+.65*Math.cos(i*3.7)**2))+'%';document.querySelector('.wave').append(bar)
+}
+let stream,rec,ctx,abort,active=false,completed=0;
+function tone(freq){
+ const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.09,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22);
+ osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.23)
+}
+function play(name){
+ return new Promise((resolve,reject)=>{
+ audio.src=(name.startsWith('M')?asset+'audio/':'assets/')+name+'.mp3';audio.onended=resolve;audio.onerror=()=>reject(Error('음성 파일을 읽을 수 없습니다. assets 폴더를 확인하세요.'));
+ abort=()=>{audio.pause();reject(Error('중단'))};audio.play().catch(reject)
+ })
+}
+function countdown(secs,label){
+ $('phase').textContent=label;$('meter').max=secs;
+ const deadline=performance.now()+secs*1000;
+ return new Promise((resolve,reject)=>{
+ const timer=setInterval(tick,80);
+ abort=()=>{clearInterval(timer);reject(Error('중단'))};
+ function tick(){
+ const left=Math.max(0,(deadline-performance.now())/1000);
+ $('clock').textContent=Math.floor(Math.ceil(left)/60)+':'+String(Math.ceil(left)%60).padStart(2,'0');$('meter').value=left;
+ if(!left){clearInterval(timer);resolve()}
+ }tick()
+ })
+}
+async function listen(name,label='듣기'){
+ $('phase').textContent=label;$('meter').removeAttribute('value');$('clock').textContent='—';
+ await play(name)
+}
+const params=new URLSearchParams(location.search),inApp=params.has('app')
+const mode=Number(params.get('mode')),index=Number(params.get('index'))
+const custom=params.has('mode')&&Number.isInteger(mode)&&mode>=-1&&mode<5&&Number.isInteger(index)&&index>=0&&index<examCount(mode)
+const items=custom?examItems(mode,index):test.qs.map((text,i)=>({text,type:i+1,answer:answers[i],options:i===6?test.options:null}))
+const size=items.length, label=custom?examTitle(mode,index):'실전 모의고사 1회'
+const guided=custom&&mode===-1&&index===2&&params.get('guide')==='1'
+const scripts={
+ 'M2-005':'This picture was taken in a bright room. I can see three people talking. On the left, a woman is wearing a white shirt. In the middle, a man is holding a drink. He is wearing glasses.',
+ 'M2-006':'This picture was taken in a warehouse. I can see many boxes. In the front, there are some large boxes. In the middle, I can see blue containers. There are big windows on both sides.',
+ 'M3-007':'I would like to learn how to make pasta. I would make it for my family.',
+ 'M3-008':'I would ask the chef to show me how to cut vegetables. It takes me a long time.',
+ 'M3-009':'I would suggest watching short cooking videos. You can watch them on your phone at any time. For example, I learned how to make fried rice from a five-minute video. It was easy and fun.',
+ 'M4-007':'The basic pasta class costs twenty dollars. The advanced pasta class costs fifty dollars.',
+ 'M4-008':'Yes, you can. There are still seats available in the basic pasta class.',
+ 'M4-009':'There are two classes. First, the desserts class starts at one thirty-five P.M. and costs thirty-five dollars. Next, the pasta class starts at three oh five P.M. and costs fifty dollars.',
+ 'M5-003':'I disagree with the statement. I think students should take classes outside their major. First, they can learn useful skills. For example, my friend studied music in college. She also took a business class. She learned how to manage money. Now she runs a small music school. Second, students can meet people from different majors. They can share new ideas and learn from each other. For these reasons, I disagree with the statement.'
+}
+if(guided){
+ const notice=document.createElement('p')
+ notice.textContent='답안 읽기 연습 · 1~2번은 지문을 읽고, 3~11번은 준비 시간부터 표시되는 영어 답안을 신호음 뒤에 읽으세요. 예상 등급은 대본을 보고 응시한 결과예요.'
+ notice.className='answerGuide'
+ $('check').parentElement.before(notice)
+}
+const runId=crypto.randomUUID(),savedAudio=new Map()
+let keep=false
+function storeOriginal(entry){
+ const id=entry.id||'legacy-'+entry.type
+ return fetch(tracks[entry.type]).then(r=>r.blob()).then(blob=>grading.request('original?id='+id+'&archive='+runId,blob)).then(r=>r.saved===true).catch(()=>false)
+}
+if(location.protocol==='http:'&&size===11){
+ $('auditBox').hidden=false
+ $('mic').onchange=()=>{ $('audit').disabled=!$('mic').checked;if(!$('mic').checked)$('audit').checked=false }
+ grading.request('status').then(s=>{
+  if(!s.examArchive){
+   $('audit').disabled=true
+   $('connection').innerHTML='<a href="http://127.0.0.1:4177/#settings">검수용 최신 서버 열기</a>'
+  }else if(!s.configured)$('connection').textContent='채점 서버 연결 안 됨'
+  else $('connection').textContent='Gemini 채점 준비 완료'
+ }).catch(()=>{$('connection').textContent='서버 연결을 확인하세요.'})
+}
+const asset='../practice/'
+if(custom){
+ document.title=label+' · Tosty';$('start').querySelector('h1').textContent=label
+ document.querySelector('header small').textContent=mode===-1?'TOEIC Speaking 연습　/　'+String(index+1).padStart(2,'0'):label
+ $('start').querySelector('.tag').textContent=mode===-1?'FULL TEST':'PART TEST'
+ $('finish').querySelector('.tag').textContent='REVIEW · '+label
+ $('start').querySelectorAll('p')[1].textContent='신호음 후 답변하세요.'+(items.some(q=>q.type>=8&&q.type<=10)?' Part 4 질문은 음성 전용이에요.':'')
+ $('start').querySelector('p').textContent=size+'문항 · 자동 진행'
+ $('finish').querySelector('.muted').innerHTML='<a href="../practice/photos.md" target="_blank" rel="noopener">사진 출처 · Pexels</a>'
+}
+function content(item,review=false){
+ const q=item.type
+ if(q===3||q===4)return '<img alt="Question '+q+' photograph" src="'+(custom?asset+'photos/'+item.photo+'.jpg':item.text)+'">'
+ let table=''
+ if(q>=8&&q<=10){
+  table=custom?'<div class="schedule"><h2>'+item.title+'</h2><p>'+item.sub+'</p><table>'+item.rows.map((row,i)=>'<tr>'+row.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table><p>'+item.note+'</p></div>':schedule
+  if(!review)return table
+ }
+ return table+item.text+(item.options?'<ul>'+item.options.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')
+}
+function record(q){
+ if(!stream)return;
+ const chunks=[],r=rec=new MediaRecorder(stream);
+ r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ r.addEventListener('stop',()=>{if(chunks.length)tracks[q]=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}))});
+ r.start()
+}
+async function endRecording(){
+ if(!rec||rec.state==='inactive')return;
+ await new Promise(resolve=>{rec.onstop=resolve;rec.stop()});rec=null
+}
+async function run(){
+ for(const [j,item] of items.entries()){
+ const q=item.type,i=q-1,p=parts[i];
+ $('part').textContent='PART '+p+'  /  '+directions[p-1];$('number').textContent='Q'+q+' · '+(j+1)+' / '+size;window.scrollTo(0,0);
+ if(!j||p!==parts[i-1]){
+ $('body').textContent=p===3?(item.context||test.context):directions[p-1];await listen(custom&&p===3?item.id+'-intro':'p'+p,'안내')
+ }
+ $('body').innerHTML=content(item);
+ if(q===8||(!j&&p===4)){await countdown(45,'자료 읽기');await listen(custom?item.id+'-intro':'call')}
+ if(q>=5)await listen(custom?item.id:'q'+q);
+ if(q===10)await listen(custom?item.id:'q10','다시 듣기');
+ if(guided&&q>=3){
+  const guide=document.createElement('div')
+  guide.className='answerGuide'
+  guide.style.cssText='font:clamp(18px,2.6vw,24px)/1.5 Arial;word-break:normal;border-left:4px solid #e64a12'
+  guide.textContent=scripts[item.id]
+  $('body').prepend(guide)
+ }
+ await countdown(test.prep[i],'준비');tone(880);record(q);
+ await countdown(test.answer[i],stream?'녹음 중':'답변');await endRecording();tone(520);completed=j+1;
+ if(keep&&tracks[q])savedAudio.set(q,storeOriginal(item))
+ }
+}
+async function review(){
+ const jobs=[]
+ if(custom&&completed){
+  const recorded=items.slice(0,completed).map(q=>!!tracks[q.type])
+  if(inApp&&window.opener&&!window.opener.closed)window.opener.postMessage({kind:'exam',runId,mode,index,completed,recorded},'*')
+  else try{
+   const key='cheatos-ui-7',state=JSON.parse(localStorage.getItem(key)||'{}')
+   state.runs??=[]
+   if(!state.runs.some(r=>r.runId===runId)){
+    state.runs.push({mode,index,recorded,at:Date.now(),runId})
+    if(mode===-1&&completed===size)state.attempts=(state.attempts||0)+1
+    localStorage.setItem(key,JSON.stringify(state))
+   }
+  }catch{$('message').textContent='브라우저에 응시 기록을 저장할 수 없어요.'}
+ }
+ $('exam').hidden=true;$('finish').hidden=false;$('result').textContent=completed===size?size+'문항을 마쳤어요':completed+'문항 완료 · 시험 종료';
+ if(guided)$('finish').querySelector('.tag').textContent='답안 읽기 연습 · 3회 · 즉흥 답변과 구분해 주세요'
+ if(completed>=8)$('body').replaceChildren();
+ for(const entry of items){const q=entry.type;
+ const item=document.createElement('details');
+ item.innerHTML='<summary>Q'+q+'　'+directions[parts[q-1]-1]+'</summary>'+'<div lang="en">'+content(entry,true)+'</div>';
+ if(tracks[q]){
+ const player=document.createElement('audio');player.controls=true;player.src=tracks[q];const link=document.createElement('a');link.href=tracks[q];link.download='Tosty-'+(entry.id||'01-Q'+q)+(MediaRecorder.isTypeSupported('audio/webm')?'.webm':'.mp4');link.textContent='녹음 저장';item.append(player,link)
+ }
+ if(tracks[q]&&items.indexOf(entry)<completed){
+  const target=document.createElement('div'),badge=document.createElement('span')
+  badge.className='aiBadge';item.querySelector('summary').append(badge)
+  target.className='aiBox';target.hidden=true;item.append(target)
+  jobs.push({id:entry.id||'legacy-'+q,url:tracks[q],target,badge})
+ }
+ if(entry.hint){
+  const mark=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  const title=entry.category?entry.category+' · '+entry.clue:[entry.tag,entry.difficulty].filter(Boolean).join(' · ')
+  const steps=entry.hint.split('|').map((line,i)=>'<div>'+(entry.labels?'<small>'+entry.labels[i]+'</small> ':'')+'<span lang="en">'+mark(line)+'</span></div>').join('')
+  item.insertAdjacentHTML('beforeend','<section class="answerGuide"><strong>'+title+'</strong><p>'+entry.tip+'</p>'+steps+'</section><strong>'+(q<3?'모범 낭독':'모범답안')+'</strong>')
+  if(q<3){
+   const model=document.createElement('audio')
+   model.controls=true;model.preload='none';model.src='../reading/'+entry.id+'.mp3'
+   model.setAttribute('aria-label','Q'+q+' 모범 낭독')
+   item.append(model)
+  }
+  item.insertAdjacentHTML('beforeend','<p lang="en">'+mark(entry.reading||entry.answer)+'</p>')
+ }else item.insertAdjacentHTML('beforeend','<p>'+(entry.answer||entry.tip)+'</p>')
+ $('review').append(item)
+ }
+ if(keep){
+  $('reviewInfo').textContent='원본 녹음 저장 상태를 확인하고 있어요.'
+  await Promise.all(items.map(async entry=>{
+   const job=jobs.find(j=>j.id===(entry.id||'legacy-'+entry.type))
+   if(job)job.archived=await savedAudio.get(entry.type)
+  }))
+  $('reviewInfo').textContent='원본 저장 '+jobs.filter(j=>j.archived).length+' / '+size+' · 채점을 누르면 원응답과 결과도 저장합니다. 검수 ID '+runId
+  $('reviewInfo').style.overflowWrap='anywhere'
+ }
+ grading.mount($('examGrade'),jobs,runId,keep)
+ window.scrollTo(0,0)
+}
+$('check').onclick=async()=>{ $('begin').disabled=$('check').disabled=true;try{await play('check')}catch(e){$('message').textContent=e.message}finally{$('begin').disabled=$('check').disabled=false}};
+$('stop').onclick=()=>{if(confirm('지금 시험을 끝내고 해설을 볼까요?'))abort()};
+window.onbeforeunload=e=>{if(active||tracks.length){e.preventDefault();e.returnValue=''}};
+$('begin').onclick=async()=>{
+ $('message').textContent='';$('begin').disabled=true;audio.pause();
+ keep=$('audit').checked&&$('mic').checked
+ if(location.port==='4177'&&size===11&&!keep&&!confirm('검수 저장이 꺼져 있어요. 원본 녹음과 Gemini 원응답을 저장하지 않고 시험을 시작할까요?')){$('begin').disabled=false;return}
+ try{
+ ctx=new AudioContext();await ctx.resume();
+ if(keep&&!(await grading.request('status')).examArchive)throw Error('archive')
+ if($('mic').checked)stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ }catch(e){$('message').textContent=e.message==='archive'?'검수용 서버에서 시험을 열어 주세요.':'서버 연결과 마이크 권한을 확인하세요.';$('begin').disabled=false;return}
+ window.TostyPhone?.awake(true);active=true;$('start').hidden=true;$('exam').hidden=false;
+ try{await run()}catch(e){if(e.message!=='중단')$('message').textContent=e.message}
+ finally{await endRecording();stream?.getTracks().forEach(t=>t.stop());active=false;window.TostyPhone?.awake(false);review()}
+}
+if(inApp){
+ $('mic').checked=params.get('record')!=='0'
+ $('audit').disabled=!$('mic').checked
+ document.querySelector('header').innerHTML='<strong class="examBrand"><img src="../../ui/tosty.svg" alt="">Tosty</strong><button id="return">나가기</button>'
+ $('return').onclick=()=>{
+  if(window.TostyPhone){
+   if(!active||confirm('시험을 종료하고 돌아갈까요?'))location.replace('../../index.html#mock')
+  }else window.close()
+ }
+ const link=document.createElement('link')
+ link.rel='stylesheet';link.href='../../ui/exam.css';document.head.append(link)
+}
+</script></html>
