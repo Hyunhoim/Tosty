@@ -1,0 +1,28 @@
+name: iOS build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build iPhone app without signing
+        run: bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tosty-unsigned
+          path: ios/build/Tosty-unsigned.ipa
+          if-no-files-found: error
+          compression-level: 0
+      - name: Check launch in iPhone simulator
+        run: bash ios/smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Tosty-preview
+          path: ios/build/preview.png
