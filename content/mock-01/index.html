@@ -252,7 +252,7 @@ if(inApp){
  $('audit').disabled=!$('mic').checked
  document.querySelector('header').innerHTML='<strong class="examBrand"><img src="../../ui/tosty.svg" alt="">Tosty</strong><button id="return">나가기</button>'
  $('return').onclick=()=>{
-  if(window.TostyPhone){
+  if(window.TostyPhone||window.tostyIOS){
    if(!active||confirm('시험을 종료하고 돌아갈까요?'))location.replace('../../index.html#mock')
   }else window.close()
  }

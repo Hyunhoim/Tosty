@@ -53,7 +53,7 @@ const drill=(()=>{
   const cue=advice+item.hint.split("|").map((s,k)=>'<div>'+(labels[k]?'<small>'+labels[k]+'</small>':'')+format(s)+'</div>').join('')
   return '<div class="drill"><div class="qhead"><span class="qid">Q'+q+'</span><h2>'+parts[i]+'</h2></div>'+picker+step+'<div class="qmeta">'+icon('clock-3')+(part===3?' 자료 확인 45초 ·':'')+' 준비 '+prep+'초　답변 '+duration+'초'+(!i?'<button data-listen="'+item.id+'" aria-pressed="false">'+icon('volume-2')+'지문 듣기</button>':q>=5?'<button data-drill="hear">'+icon('volume-2')+(q===10?'질문 듣기 ×2':'질문 듣기')+'</button>':'')+'</div>'+(i===3?tableGuide():'')+question()+
    '<details class="hint"><summary>'+icon('lightbulb')+(i?'템플릿 힌트':'낭독 힌트')+icon('chevron-down')+'</summary>'+(part===3?'<p class="unlockHint">질문 재생 또는 원문 확인 후 공개</p>':'')+'<div class="frames">'+cue+'</div></details>'+
-   (location.protocol==='file:'?'<p>AI 채점은 <a href="http://127.0.0.1:4179/#settings">토스티 로컬 앱</a>에서 녹음할 때 사용할 수 있어요.</p>':'')+
+   (location.protocol==='file:'&&!window.tostyIOS?'<p>AI 채점은 <a href="http://127.0.0.1:4179/#settings">토스티 로컬 앱</a>에서 녹음할 때 사용할 수 있어요.</p>':'')+
    '<div id="answerDock">'+controls()+'</div><div id="feedback" aria-live="polite"></div></div>'
  }
  const busy=()=>['asking','recording','finishing'].includes(phase)

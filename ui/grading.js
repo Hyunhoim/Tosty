@@ -1,6 +1,6 @@
 const grading=(()=>{
  const local=!!window.TostyPhone||location.protocol==='http:'&&location.hostname==='127.0.0.1'
- const offline='<p>AI 채점은 Tosty.cmd를 실행하고 <a href="http://127.0.0.1:4179/#settings" target="_blank" rel="noopener">로컬 앱</a>에서 녹음해 주세요.</p>'
+ const offline=window.tostyIOS?'<p>iOS 미리보기에서는 AI 채점을 지원하지 않아요.</p>':'<p>AI 채점은 Tosty.cmd를 실행하고 <a href="http://127.0.0.1:4179/#settings" target="_blank" rel="noopener">로컬 앱</a>에서 녹음해 주세요.</p>'
  const notice='유료 채점 · 녹음과 문제를 Gemini로 전송'
  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  let seq=0
@@ -53,6 +53,7 @@ const grading=(()=>{
   render()
  }
  async function settings(node){
+  if(window.tostyIOS){node.innerHTML=offline;return}
   if(window.TostyPhone?.signedIn)accountPanel(node)
   await checkServer(node)
  }

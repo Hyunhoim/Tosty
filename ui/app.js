@@ -293,7 +293,7 @@ document.onclick=e=>{
  }
  if('launch' in d){
   if(examWindow&&!examWindow.closed){examWindow.focus();return}
-  if(window.TostyPhone){location.href='content/mock-01/index.html?app&mode='+mode+'&index='+index+'&record='+Number(state.record);return}
+  if(window.TostyPhone||window.tostyIOS){location.href='content/mock-01/index.html?app&mode='+mode+'&index='+index+'&record='+Number(state.record);return}
   examWindow=window.open('content/mock-01/index.html?app&mode='+mode+'&index='+index+'&record='+Number(state.record),'_blank')
   if(!examWindow)notify('시험을 열려면 팝업을 허용해 주세요.')
   return
