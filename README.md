@@ -1,4 +1,4 @@
-# Tosty · 토스티
+# <img src="ui/tosty-512.png" width="56" height="56" align="absmiddle" alt="Tosty 로고"> Tosty · 토스티
 
 토익스피킹 답변을 녹음하고 AI 피드백으로 다음에 연습할 파트를 찾아보세요.
 
