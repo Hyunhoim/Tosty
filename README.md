@@ -1,6 +1,26 @@
 # Tosty · 토스티
 
-토익스피킹 답변을 직접 녹음하고, 모의고사 결과를 비교해 다음에 연습할 파트를 찾는 앱입니다.
+토익스피킹 답변을 녹음하고 AI 피드백으로 다음에 연습할 파트를 찾아보세요.
+
+**[iPhone에서 Tosty 열기](https://tosty-api-808234020379.asia-northeast3.run.app/)**　·　**[Android APK 다운로드](https://github.com/Hyunhoim/Tosty/releases/download/v1.2.0/Tosty-1.2.0-public.apk)**
+
+### iPhone
+
+1. **Safari**에서 [Tosty](https://tosty-api-808234020379.asia-northeast3.run.app/)를 엽니다. 카카오톡이나 GitHub 앱에서 열렸다면 Safari로 전환하세요.
+2. **공유 → 홈 화면에 추가 → 추가**를 누릅니다. ‘웹 앱으로 열기’가 보이면 켜세요.
+3. 홈 화면의 **Tosty** 아이콘으로 실행하세요. [Apple 설치 안내](https://support.apple.com/ko-kr/guide/iphone/iphea86e5236/ios)
+
+### Android 9 이상
+
+위 **Android APK 다운로드**를 눌러 받은 파일을 열고 **설치**를 누르세요. 권한을 요청하면 다운로드에 사용한 앱에만 설치를 허용하세요.
+
+### 처음 공부할 때
+
+**설정 → 카카오로 시작하기**로 로그인한 뒤 첫 녹음에서 **마이크 허용**을 선택하세요. 녹음 중에는 화면을 켜 두세요.
+
+AI 채점 시 문제와 녹음이 Gemini로 전송되며 인터넷 연결과 잔여 채점 한도가 필요합니다. 학습 기록은 기기에 저장되므로 iPhone에서는 홈 화면 아이콘으로 계속 이용하세요.
+
+## 주요 기능
 
 <p align="center">
   <img src="docs/screens/practice.png" height="420" alt="Part 2 사진 묘사 문제와 템플릿 힌트, 녹음 버튼">
@@ -16,21 +36,9 @@
 
 분석 화면은 예시 데이터입니다. 예상 등급은 학습용 추정치입니다.
 
-## Android 설치
+<details>
+<summary>개발자용 iOS 빌드</summary>
 
-Android 9 이상에서 사용할 수 있습니다. 현재 이 저장소는 소스 코드로 제공하며 설치용 APK는 배포하지 않습니다.
+[미서명 IPA](https://github.com/Hyunhoim/Tosty/releases/tag/v1.2.0-ios-preview)는 직접 서명이 필요한 오프라인 연습용입니다. Mac에서 [Xcode 프로젝트](ios/Tosty.xcodeproj)를 열고 Signing & Capabilities에서 본인 팀과 고유 Bundle ID를 지정한 뒤 연결한 iPhone에서 실행하세요. 카카오 로그인과 AI 채점은 위 웹 앱을 이용하세요.
 
-1. [소스 코드 다운로드](https://github.com/Hyunhoim/Tosty/archive/refs/heads/main.zip) 후 전체 압축을 풉니다.
-2. [Android Studio](https://developer.android.com/studio?hl=ko)에서 **Open**을 눌러 `Tosty-main/android` 폴더를 엽니다. SDK 37과 Gradle 9.4.1을 사용해 동기화합니다.
-3. USB 디버깅을 켠 휴대폰을 연결하고 기기 목록에서 선택한 뒤 **▶ Run**을 누릅니다. 처음 녹음할 때 마이크 사용을 허용하세요.
-
-기본 빌드로 문제 풀이와 녹음을 이용할 수 있습니다. 카카오 로그인과 AI 채점에는 별도의 카카오 앱, Firebase 및 Cloud Run 서버가 필요합니다. 연결 설정은 [Android 빌드 설정](android/app/build.gradle)의 `tostyKakaoKey`, `tostyProject`, `tostyServer`를 참고하세요. Gemini 키는 서버에만 설정합니다.
-
-## iOS에서 사용하기
-
-**현재 iOS 앱과 공개 웹 주소는 제공하지 않습니다.** 직접 웹 버전을 호스팅하면 iPhone 홈 화면에서 연습 화면을 열 수 있습니다.
-
-1. 저장소의 `index.html`, `ui/`, `content/`를 같은 폴더 구조로 HTTPS 정적 호스팅에 올립니다.
-2. iPhone의 Safari에서 해당 주소를 열고 **공유 → 홈 화면에 추가 → 추가**를 누릅니다. [Apple 안내](https://support.apple.com/ko-kr/guide/iphone/iphea86e5236/ios)
-
-정적 웹 버전에서는 카카오 로그인과 AI 채점을 사용할 수 없습니다.
+</details>
